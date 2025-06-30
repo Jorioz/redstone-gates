@@ -5,5 +5,5 @@ interface ItemProps {
 }
 
 export default function Item({ title }: ItemProps) {
-    return <div className="border-2">{title}</div>;
+    return <div className="border-2 cursor-grab">{title}</div>;
 }

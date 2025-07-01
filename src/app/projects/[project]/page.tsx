@@ -3,25 +3,28 @@
 import React, { useState, createContext } from "react";
 import Sidebar from "@/app/components/specific/projects/Sidebar";
 import EditorSurface from "@/app/components/specific/projects/EditorSurface";
+import DraggableGate from "@/app/components/specific/projects/DraggableGate";
 
-interface ContextType {
-    isMouseHeld: boolean;
-    setIsMouseHeld: React.Dispatch<React.SetStateAction<boolean>>;
-}
-
-export const Context = React.createContext<ContextType>({
-    isMouseHeld: false,
-    setIsMouseHeld: () => {},
+type MouseContextType = {
+    isMouseClicked: boolean;
+    setIsMouseClicked: React.Dispatch<React.SetStateAction<boolean>>;
+};
+export const MouseContext = createContext<MouseContextType>({
+    isMouseClicked: false,
+    setIsMouseClicked: () => {},
 });
 
 export default function page() {
-    const [isMouseHeld, setIsMouseHeld] = useState(false);
+    const [isMouseClicked, setIsMouseClicked] = useState(false);
     return (
         <div className="w-svw h-svh flex">
-            <Context.Provider value={{ isMouseHeld, setIsMouseHeld }}>
+            <MouseContext.Provider
+                value={{ isMouseClicked, setIsMouseClicked }}
+            >
                 <Sidebar />
                 <EditorSurface />
-            </Context.Provider>
+                <DraggableGate />
+            </MouseContext.Provider>
         </div>
     );
 }

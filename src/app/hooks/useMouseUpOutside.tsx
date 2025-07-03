@@ -11,7 +11,6 @@ export function useMouseUpOutside(
         function handleMouseUpOutside(event: MouseEvent) {
             if (ref.current && !ref.current.contains(event.target as Node)) {
                 setIsMouseClicked(false);
-                alert("Released Outside");
             }
         }
         document.addEventListener("mouseup", handleMouseUpOutside);

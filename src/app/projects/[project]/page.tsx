@@ -13,6 +13,8 @@ type MouseContextType = {
     mouseY: number;
     setMouseX: React.Dispatch<React.SetStateAction<number>>;
     setMouseY: React.Dispatch<React.SetStateAction<number>>;
+    clickedItem: string | null;
+    setClickedItem: React.Dispatch<React.SetStateAction<string | null>>;
 };
 
 export const MouseContext = createContext<MouseContextType>({
@@ -22,12 +24,15 @@ export const MouseContext = createContext<MouseContextType>({
     mouseY: 0,
     setMouseX: () => {},
     setMouseY: () => {},
+    clickedItem: null,
+    setClickedItem: () => {},
 });
 
 export default function page() {
     const [isMouseClicked, setIsMouseClicked] = useState(false);
     const [mouseX, setMouseX] = useState(0);
     const [mouseY, setMouseY] = useState(0);
+    const [clickedItem, setClickedItem] = useState<string | null>(null);
     const pageRef = useRef<HTMLDivElement>(null);
 
     useMousePos(pageRef, setMouseX, setMouseY, isMouseClicked);
@@ -42,6 +47,8 @@ export default function page() {
                     mouseY,
                     setMouseX,
                     setMouseY,
+                    clickedItem,
+                    setClickedItem,
                 }}
             >
                 <Sidebar />

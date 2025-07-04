@@ -9,7 +9,7 @@ interface ItemProps {
 export default function Item({ title }: ItemProps) {
     const itemRef = useRef<HTMLDivElement>(null);
     const mouseContext = useContext(MouseContext);
-    const { isMouseClicked, setIsMouseClicked } = mouseContext;
+    const { isMouseClicked, setIsMouseClicked, setClickedItem } = mouseContext;
 
     useMouseUpOutside(itemRef, setIsMouseClicked, isMouseClicked);
 
@@ -17,8 +17,14 @@ export default function Item({ title }: ItemProps) {
         <div
             className="border-2 cursor-grab select-none"
             ref={itemRef}
-            onMouseDown={() => setIsMouseClicked(true)}
-            onMouseUp={() => setIsMouseClicked(false)}
+            onMouseDown={() => {
+                setIsMouseClicked(true);
+                setClickedItem(title);
+            }}
+            onMouseUp={() => {
+                setIsMouseClicked(false);
+                setClickedItem(null);
+            }}
         >
             {title}
         </div>

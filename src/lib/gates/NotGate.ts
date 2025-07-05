@@ -1,13 +1,17 @@
-class NotGate {
-    inputA: Input;
-    inputB: null;
+import { LogicGate } from "@/lib/utils/LogicGate";
+import { Input } from "@/lib/utils/Input";
 
-    constructor(inputA: Input, inputB: null) {
-        this.inputA = inputA;
-        this.inputB = inputB;
+export class NotGate extends LogicGate {
+    constructor(id: number, inputA: Input, inputB: Input) {
+        super(id, inputA, inputB);
     }
-
-    output() {
-        return new Input(!this.inputA.value);
+    compute(): void {
+        if (!this.inputA) {
+            throw new Error(`{${this.id} : NOT} missing inputA`);
+        }
+        if (this.inputB != null) {
+            throw new Error(`{${this.id} : NOT} only takes single input A`);
+        }
+        this.output = new Input(!this.inputA.value);
     }
 }

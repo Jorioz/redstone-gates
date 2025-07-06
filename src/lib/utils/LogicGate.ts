@@ -14,10 +14,8 @@ export abstract class LogicGate implements GateInterface {
     private _inputB: Input | null = null;
     private _output: Input | null = null;
 
-    constructor(id: number, inputA: Input, inputB?: Input) {
+    constructor(id: number) {
         this.id = id;
-        this._inputA = inputA || null;
-        this._inputB = inputB || null;
     }
 
     get inputA() {

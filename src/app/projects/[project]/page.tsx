@@ -5,8 +5,11 @@ import Sidebar from "@/app/components/specific/projects/Sidebar";
 import EditorSurface from "@/app/components/specific/projects/EditorSurface";
 import DraggableGate from "@/app/components/specific/projects/DraggableGate";
 import { useMousePos } from "@/app/hooks/useMousePos";
+import { Graph } from "@/lib/Graph";
+import { useParams } from "next/navigation";
+import { tempStorage } from "../page";
 
-type MouseContextType = {
+type ProjectContextType = {
     isMouseClicked: boolean;
     setIsMouseClicked: React.Dispatch<React.SetStateAction<boolean>>;
     mouseX: number;
@@ -15,9 +18,11 @@ type MouseContextType = {
     setMouseY: React.Dispatch<React.SetStateAction<number>>;
     clickedItem: string | null;
     setClickedItem: React.Dispatch<React.SetStateAction<string | null>>;
+    graph: Graph | null;
+    setGraph: React.Dispatch<React.SetStateAction<Graph | null>>;
 };
 
-export const MouseContext = createContext<MouseContextType>({
+export const ProjectContext = createContext<ProjectContextType>({
     isMouseClicked: false,
     setIsMouseClicked: () => {},
     mouseX: 0,
@@ -26,20 +31,60 @@ export const MouseContext = createContext<MouseContextType>({
     setMouseY: () => {},
     clickedItem: null,
     setClickedItem: () => {},
+    graph: null,
+    setGraph: () => {},
 });
 
 export default function page() {
+    const params = useParams();
+    const projectId = params.project as string;
+
     const [isMouseClicked, setIsMouseClicked] = useState(false);
     const [mouseX, setMouseX] = useState(0);
     const [mouseY, setMouseY] = useState(0);
     const [clickedItem, setClickedItem] = useState<string | null>(null);
     const pageRef = useRef<HTMLDivElement>(null);
 
+    const [isValidProject, setValidProject] = useState(false);
+    const [loading, setLoading] = useState(true);
+    const [graph, setGraph] = useState<Graph | null>(null);
+
     useMousePos(pageRef, setMouseX, setMouseY, isMouseClicked);
+
+    useEffect(() => {
+        const existingGraph = tempStorage.get(projectId);
+        if (existingGraph) {
+            setGraph(existingGraph);
+            setValidProject(true);
+        }
+        setLoading(false);
+    }, [projectId]);
+
+    if (loading) {
+        return (
+            <div className="w-svw h-svh flex items-center justify-center">
+                <div>Loading project...</div>
+            </div>
+        );
+    }
+
+    if (!isValidProject) {
+        return (
+            <div className="w-svw h-svh flex items-center justify-center">
+                <div className="text-center">
+                    <h2 className="text-xl font-bold mb-4">
+                        Project Not Found
+                    </h2>
+                    <p>No project exists with ID: {projectId}</p>
+                    <p>Please create a new project.</p>
+                </div>
+            </div>
+        );
+    }
 
     return (
         <div className="w-svw h-svh flex" ref={pageRef}>
-            <MouseContext.Provider
+            <ProjectContext.Provider
                 value={{
                     isMouseClicked,
                     setIsMouseClicked,
@@ -49,12 +94,14 @@ export default function page() {
                     setMouseY,
                     clickedItem,
                     setClickedItem,
+                    graph,
+                    setGraph,
                 }}
             >
                 <Sidebar />
                 <EditorSurface />
                 <DraggableGate />
-            </MouseContext.Provider>
+            </ProjectContext.Provider>
         </div>
     );
 }

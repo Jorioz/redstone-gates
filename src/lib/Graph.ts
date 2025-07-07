@@ -2,10 +2,12 @@ import { LoggingConfig } from "next/dist/server/config-shared";
 import { LogicGate } from "./utils/LogicGate";
 
 export class Graph {
+    id: string;
     gates: Map<number, LogicGate>; // GateID, LogicGate
     connections: Map<number, number[]>; // GateId, ConnectedGates[GateID,...]
 
-    constructor() {
+    constructor(id?: string) {
+        this.id = id || Date.now().toString();
         this.gates = new Map();
         this.connections = new Map();
     }

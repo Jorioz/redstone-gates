@@ -5,17 +5,19 @@ import React, { useEffect } from "react";
  * @param ref - Div to target
  * @param setMouseX - State setter to update X coord
  * @param setMouseY - State setter to update y coord
- * @param isMouseClicked - Bool Flag, will only call hook when mouse clicked (Default: false)
+ * @param trackOnClick - Bool Flag, if true only tracks when mouse is clicked, if false always tracks (Default: true)
+ * @param isMouseClicked - State to track whether mouse is clicked.
  */
 
 export function useMousePos(
     ref: React.RefObject<HTMLDivElement | null>,
     setMouseX: React.Dispatch<React.SetStateAction<number>>,
     setMouseY: React.Dispatch<React.SetStateAction<number>>,
+    trackOnClick: boolean = true,
     isMouseClicked: boolean = false
 ) {
     useEffect(() => {
-        if (!isMouseClicked) return;
+        if (trackOnClick && !isMouseClicked) return;
         function updatePosition(event: MouseEvent) {
             if (ref.current) {
                 const rect = ref.current.getBoundingClientRect();

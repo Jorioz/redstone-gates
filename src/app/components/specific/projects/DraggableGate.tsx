@@ -1,9 +1,9 @@
 import React, { useState, useContext } from "react";
-import { MouseContext } from "@/app/projects/[project]/page";
+import { ProjectContext } from "@/app/projects/[project]/page";
 
 export default function DraggableGate() {
-    const mouseContext = useContext(MouseContext);
-    const { isMouseClicked, mouseX, mouseY } = mouseContext;
+    const projectContext = useContext(ProjectContext);
+    const { isMouseClicked, mouseX, mouseY, clickedItem } = projectContext;
     return (
         <div
             className={`bg-amber-300 h-fit w-fit absolute 
@@ -12,7 +12,7 @@ export default function DraggableGate() {
                 transform: `translate(${mouseX}px, ${mouseY}px)`,
             }}
         >
-            DraggableGate
+            {clickedItem || "DraggableGate"}
         </div>
     );
 }

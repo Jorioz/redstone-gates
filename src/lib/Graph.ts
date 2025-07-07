@@ -10,6 +10,7 @@ export class Graph {
         this.id = id || Date.now().toString();
         this.gates = new Map();
         this.connections = new Map();
+        console.log(`Graph Created ID: ${this.id}`);
     }
 
     addGate(gate: LogicGate): void {

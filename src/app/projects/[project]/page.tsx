@@ -56,6 +56,9 @@ export default function page() {
         if (existingGraph) {
             setGraph(existingGraph);
             setValidProject(true);
+            console.log(`Now working in Project ID: ${projectId}`);
+        } else {
+            console.log(`No project found with ID: ${projectId}`);
         }
         setLoading(false);
     }, [projectId]);

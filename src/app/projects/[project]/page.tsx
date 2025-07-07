@@ -52,6 +52,12 @@ export default function page() {
     useMousePos(pageRef, setMouseX, setMouseY, isMouseClicked);
 
     useEffect(() => {
+        if (!isMouseClicked) {
+            setClickedItem(null);
+        }
+    }, [isMouseClicked]);
+
+    useEffect(() => {
         const existingGraph = tempStorage.get(projectId);
         if (existingGraph) {
             setGraph(existingGraph);

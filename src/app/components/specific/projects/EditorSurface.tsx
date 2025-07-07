@@ -1,12 +1,15 @@
 "use client";
 import React, { useState, useContext, useEffect, useRef } from "react";
 import { useMousePos } from "@/app/hooks/useMousePos";
+import { ProjectContext } from "@/app/projects/[project]/page";
 
 export default function EditorSurface() {
     const editorRef = useRef<HTMLDivElement>(null);
     const [mouseX, setMouseX] = useState(0);
     const [mouseY, setMouseY] = useState(0);
     const [isFocused, setIsFocused] = useState(false);
+    const projectContext = useContext(ProjectContext);
+    const { isMouseClicked, clickedItem } = projectContext;
 
     useMousePos(editorRef, setMouseX, setMouseY, false);
 
@@ -28,6 +31,8 @@ export default function EditorSurface() {
             <h2>xpos: {Math.floor(mouseX)}</h2>
             <h2>ypos: {Math.floor(mouseY)}</h2>
             <h2>Focused: {isFocused ? "True" : "False"}</h2>
+            <h2>Clicked Item: {clickedItem ? `${clickedItem}` : "null"}</h2>
+            <h2>isClickedItem: {isMouseClicked ? "True" : "false"}</h2>
         </div>
     );
 }

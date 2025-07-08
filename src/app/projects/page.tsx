@@ -1,7 +1,7 @@
-"use client";
-import React from "react";
-import { Graph } from "@/lib/Graph";
-import { useRouter } from "next/navigation";
+'use client';
+import React from 'react';
+import { Graph } from '@/lib/Graph';
+import { useRouter } from 'next/navigation';
 
 const tempStorage = new Map<string, Graph>();
 
@@ -15,13 +15,14 @@ export default function page() {
         router.push(`/projects/${projectId}`);
     };
     return (
-        <div className="w-full min-h-svh flex items-center justify-center">
-            <button
-                className="bg-green-700 p-2 hover:bg-green-950 cursor-pointer"
-                onClick={createNewProject}
-            >
-                Create Project
-            </button>
+        <div className='flex h-svh w-full justify-center'>
+            <div className='h-fit w-full p-2 lg:w-2xl'>
+                <div className='flex w-full items-center justify-between gap-5'>
+                    <h1 className='text-4xl font-bold'>Your Projects</h1>
+                    <h2 className='ml-auto'>Import</h2>
+                    <h2 className='rounded-md bg-sky-500'>Create</h2>
+                </div>
+            </div>
         </div>
     );
 }

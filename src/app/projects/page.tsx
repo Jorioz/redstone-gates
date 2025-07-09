@@ -9,7 +9,7 @@ const tempStorage = new Map<string, Graph>();
 
 export default function page() {
     const router = useRouter();
-    const [hasProject, setHasProject] = useState(true);
+    const [hasProject, setHasProject] = useState(false);
 
     const createNewProject = () => {
         const projectId = Date.now().toString();
@@ -34,10 +34,7 @@ export default function page() {
                     </button>
                 </div>
                 {hasProject ? (
-                    <div className='grid w-full grid-cols-1 gap-10 sm:grid-cols-2'>
-                        <Project />
-                        <Project />
-                    </div>
+                    <div className='grid w-full grid-cols-1 gap-4 sm:grid-cols-2'></div>
                 ) : (
                     <div className='flex min-h-56 w-full items-center justify-center'>
                         <h1 className='font-xl font-mono'>

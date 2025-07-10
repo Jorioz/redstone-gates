@@ -32,6 +32,7 @@ export default function page() {
                     </button>
                     <Link
                         className='text-background flex cursor-pointer items-center gap-2 rounded-md bg-orange-300 p-2 duration-150 hover:bg-orange-200'
+                        scroll={false}
                         href={`/projects/create`}
                     >
                         <GoPlus />

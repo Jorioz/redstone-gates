@@ -1,0 +1,19 @@
+'use client';
+import React from 'react';
+import { useRouter } from 'next/navigation';
+import Modal from '@/app/components/Modal';
+import CreateProject from '@/app/components/CreateProject';
+
+export default function CreateModal() {
+    const router = useRouter();
+
+    const handleClose = () => {
+        router.push('/projects');
+    };
+
+    return (
+        <Modal onClose={handleClose}>
+            <CreateProject />
+        </Modal>
+    );
+}

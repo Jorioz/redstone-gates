@@ -17,8 +17,11 @@ export default function Modal({ onClose = () => {}, children }: ModalProps) {
             initialFocus={overlayRef as RefObject<HTMLElement | null>}
             className='fixed inset-0 z-10 flex items-center justify-center'
         >
-            <div ref={overlayRef} className='fixed inset-0 bg-gray-800/60' />
-            <div className='relative flex w-1/2 items-center justify-center'>
+            <div
+                ref={overlayRef}
+                className='fixed inset-0 bg-black opacity-50'
+            />
+            <div className='relative flex w-full items-center justify-center sm:w-xl'>
                 {children}
             </div>
         </Dialog>

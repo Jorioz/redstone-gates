@@ -4,6 +4,7 @@ import { Graph } from '@/lib/Graph';
 import { useRouter } from 'next/navigation';
 import { GoPlus, GoUpload } from 'react-icons/go';
 import Project from '../components/Project';
+import Link from 'next/link';
 
 const tempStorage = new Map<string, Graph>();
 
@@ -17,9 +18,10 @@ export default function page() {
         tempStorage.set(projectId, newGraph);
         router.push(`/projects/${projectId}`);
     };
+
     return (
         <div className='flex h-svh w-full justify-center'>
-            <div className='h-fit w-full p-2 sm:w-2xl'>
+            <main className='h-fit w-full p-2 sm:w-2xl'>
                 <div className='flex w-full items-center justify-between gap-5 py-5 font-mono'>
                     <h1 className='text-2xl font-semibold sm:text-4xl'>
                         Your Projects
@@ -28,10 +30,13 @@ export default function page() {
                         <GoUpload className='group-hover:fill-white' />
                         Import
                     </button>
-                    <button className='text-background flex cursor-pointer items-center gap-2 rounded-md bg-orange-300 p-2 duration-150 hover:bg-orange-200'>
+                    <Link
+                        className='text-background flex cursor-pointer items-center gap-2 rounded-md bg-orange-300 p-2 duration-150 hover:bg-orange-200'
+                        href={`/projects/create`}
+                    >
                         <GoPlus />
                         Create
-                    </button>
+                    </Link>
                 </div>
                 {hasProject ? (
                     <div className='grid w-full grid-cols-1 gap-4 sm:grid-cols-2'></div>
@@ -42,7 +47,7 @@ export default function page() {
                         </h1>
                     </div>
                 )}
-            </div>
+            </main>
         </div>
     );
 }

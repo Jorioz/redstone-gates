@@ -6,14 +6,13 @@ import CreateProject from '@/app/components/CreateProject';
 
 export default function CreateModal() {
     const router = useRouter();
-
     const handleClose = () => {
-        router.push('/projects');
+        router.back();
     };
 
     return (
         <Modal onClose={handleClose}>
-            <CreateProject />
+            <CreateProject onClose={handleClose} />
         </Modal>
     );
 }

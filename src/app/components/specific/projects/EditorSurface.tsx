@@ -1,10 +1,10 @@
-"use client";
-import React, { useState, useContext, useEffect, useRef } from "react";
-import { useMousePos } from "@/app/hooks/useMousePos";
-import { ProjectContext } from "@/app/projects/[project]/page";
-import GateItem from "./GateItem";
-import { createGate } from "@/lib/GateFactory";
-import { Gate } from "@/lib/utils/Gates";
+'use client';
+import React, { useState, useContext, useEffect, useRef } from 'react';
+import { useMousePos } from '@/app/hooks/useMousePos';
+import { ProjectContext } from '@/app/projects/project/[id]/page';
+import GateItem from './GateItem';
+import { createGate } from '@/lib/GateFactory';
+import { Gate } from '@/lib/Gates';
 
 export default function EditorSurface() {
     const editorRef = useRef<HTMLDivElement>(null);
@@ -47,25 +47,25 @@ export default function EditorSurface() {
         ) {
             let newGate;
             switch (prevClickedItem) {
-                case "AND Gate":
+                case 'AND Gate':
                     newGate = createGate(Gate.AND, graph);
                     break;
-                case "OR Gate":
+                case 'OR Gate':
                     newGate = createGate(Gate.OR, graph);
                     break;
-                case "NOT Gate":
+                case 'NOT Gate':
                     newGate = createGate(Gate.NOT, graph);
                     break;
-                case "NAND Gate":
+                case 'NAND Gate':
                     newGate = createGate(Gate.NAND, graph);
                     break;
-                case "NOR Gate":
+                case 'NOR Gate':
                     newGate = createGate(Gate.NOR, graph);
                     break;
-                case "XOR Gate":
+                case 'XOR Gate':
                     newGate = createGate(Gate.XOR, graph);
                     break;
-                case "XNOR Gate":
+                case 'XNOR Gate':
                     newGate = createGate(Gate.XNOR, graph);
                     break;
                 default:
@@ -75,10 +75,10 @@ export default function EditorSurface() {
                 graph.addGate(newGate);
                 setGatePositions(
                     (prev) =>
-                        new Map(prev.set(newGate.id, { x: mouseX, y: mouseY }))
+                        new Map(prev.set(newGate.id, { x: mouseX, y: mouseY })),
                 );
                 console.log(
-                    `Dropped ${prevClickedItem} with ID: ${newGate.id} at position (${mouseX}, ${mouseY})`
+                    `Dropped ${prevClickedItem} with ID: ${newGate.id} at position (${mouseX}, ${mouseY})`,
                 );
             }
         }
@@ -96,14 +96,14 @@ export default function EditorSurface() {
     const gatesArray = graph ? Array.from(graph.gates.values()) : [];
 
     return (
-        <div className="border-2 w-full relative" ref={editorRef}>
-            <div className="absolute">
+        <div className='relative w-full border-2' ref={editorRef}>
+            <div className='absolute'>
                 <h1>EditorSurface</h1>
                 <h2>xpos: {Math.floor(mouseX)}</h2>
                 <h2>ypos: {Math.floor(mouseY)}</h2>
-                <h2>Focused: {isFocused ? "True" : "False"}</h2>
-                <h2>Clicked Item: {clickedItem ? `${clickedItem}` : "null"}</h2>
-                <h2>isClickedItem: {isMouseClicked ? "True" : "false"}</h2>
+                <h2>Focused: {isFocused ? 'True' : 'False'}</h2>
+                <h2>Clicked Item: {clickedItem ? `${clickedItem}` : 'null'}</h2>
+                <h2>isClickedItem: {isMouseClicked ? 'True' : 'false'}</h2>
             </div>
 
             <div>

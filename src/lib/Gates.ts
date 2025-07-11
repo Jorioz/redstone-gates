@@ -1,14 +1,14 @@
-import { LogicGate } from "@/lib/utils/LogicGate";
-import { Input } from "@/lib/utils/Input";
+import { LogicGate } from '@/lib/LogicGate';
+import { Input } from '@/lib/Input';
 
 export enum Gate {
-    AND = "AND",
-    OR = "OR",
-    NOT = "NOT",
-    NAND = "NAND",
-    NOR = "NOR",
-    XOR = "XOR",
-    XNOR = "XNOR",
+    AND = 'AND',
+    OR = 'OR',
+    NOT = 'NOT',
+    NAND = 'NAND',
+    NOR = 'NOR',
+    XOR = 'XOR',
+    XNOR = 'XNOR',
 }
 
 export class AndGate extends LogicGate {

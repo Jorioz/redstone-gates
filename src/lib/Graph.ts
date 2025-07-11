@@ -1,5 +1,5 @@
-import { LoggingConfig } from "next/dist/server/config-shared";
-import { LogicGate } from "./utils/LogicGate";
+import { LoggingConfig } from 'next/dist/server/config-shared';
+import { LogicGate } from './LogicGate';
 
 export class Graph {
     id: string;
@@ -22,9 +22,9 @@ export class Graph {
 
     connectGates(fromId: number, toId: number): void {
         if (!this.gates.has(fromId)) {
-            throw new Error("fromID does not exist.");
+            throw new Error('fromID does not exist.');
         } else if (!this.gates.has(toId)) {
-            throw new Error("toID does not exist.");
+            throw new Error('toID does not exist.');
         }
         const connections = this.connections.get(fromId) || [];
         if (!connections.includes(toId)) {

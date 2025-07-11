@@ -2,7 +2,7 @@
 import React from 'react';
 import { useRouter } from 'next/navigation';
 import Modal from '@/app/components/Modal';
-import CreateProject from '@/app/components/CreateProject';
+import CreateProject from '@/app/components/CreateProjectMenu';
 
 export default function CreateModal() {
     const router = useRouter();

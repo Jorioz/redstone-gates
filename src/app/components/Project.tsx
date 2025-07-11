@@ -1,6 +1,8 @@
 import React from 'react';
 import { GoDownload, GoGear, GoTrash } from 'react-icons/go';
+import Link from 'next/link';
 interface ProjectProps {
+    id: string;
     name?: string;
     description?: string;
     created?: string;
@@ -8,6 +10,7 @@ interface ProjectProps {
 }
 
 export default function Project({
+    id,
     name = 'projectTitle',
     description = '',
     created = 'unknown',
@@ -37,9 +40,13 @@ export default function Project({
                 <button className='cursor-pointer rounded-md bg-zinc-700 p-2 duration-150 hover:bg-red-400'>
                     <GoTrash size={24} />
                 </button>
-                <button className='text-background ml-auto cursor-pointer rounded-lg bg-orange-100 p-2 px-4 duration-150 hover:bg-orange-200'>
+                <Link
+                    className='text-background ml-auto cursor-pointer rounded-lg bg-orange-100 p-2 px-4 duration-150 hover:bg-orange-200'
+                    scroll={false}
+                    href={`/projects/project/${id}`}
+                >
                     Open
-                </button>
+                </Link>
             </div>
         </div>
     );

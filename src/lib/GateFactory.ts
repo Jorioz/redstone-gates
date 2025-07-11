@@ -1,5 +1,5 @@
-import * as Gates from "./utils/Gates";
-import { Graph } from "./Graph";
+import * as Gates from './Gates';
+import { Graph } from './Graph';
 
 function generateId(graph: Graph): number {
     let id: number;

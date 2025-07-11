@@ -1,29 +1,81 @@
-"use client";
-import React from "react";
-import { Graph } from "@/lib/Graph";
-import { useRouter } from "next/navigation";
-
-const tempStorage = new Map<string, Graph>();
+'use client';
+import React, { useState, useEffect } from 'react';
+import { Graph } from '@/lib/Graph';
+import { GoPlus, GoUpload } from 'react-icons/go';
+import Project from '../components/Project';
+import Link from 'next/link';
+import { getProject } from '@/lib/utils/getProject';
 
 export default function page() {
-    const router = useRouter();
+    type ProjectType = { id: string; name: string; description: string };
+    const [projects, setProjects] = useState<ProjectType[]>([]);
+    const [hasProject, setHasProject] = useState(true);
+    const [loading, setLoading] = useState(true);
 
-    const createNewProject = () => {
-        const projectId = Date.now().toString();
-        const newGraph = new Graph();
-        tempStorage.set(projectId, newGraph);
-        router.push(`/projects/${projectId}`);
-    };
+    useEffect(() => {
+        const loadProjects = () => {
+            const foundProjects: ProjectType[] = [];
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key) {
+                    const project = getProject(key);
+                    if (project) {
+                        foundProjects.push({
+                            id: project.id.toString(),
+                            name: project.name,
+                            description: project.description,
+                        });
+                    }
+                }
+            }
+            setProjects(foundProjects);
+            setHasProject(foundProjects.length > 0);
+            setLoading(false);
+        };
+        loadProjects();
+    }, []);
+
+    const listProjects = projects.map((project) => (
+        <Project
+            key={project.id}
+            id={project.id}
+            name={project.name}
+            description={project.description}
+        />
+    ));
+
     return (
-        <div className="w-full min-h-svh flex items-center justify-center">
-            <button
-                className="bg-green-700 p-2 hover:bg-green-950 cursor-pointer"
-                onClick={createNewProject}
-            >
-                Create Project
-            </button>
+        <div className='flex h-svh w-full justify-center'>
+            <main className='h-fit w-full p-2 sm:w-2xl'>
+                <div className='flex w-full items-center justify-between gap-5 py-5 font-mono'>
+                    <h1 className='text-2xl font-semibold sm:text-4xl'>
+                        Your Projects
+                    </h1>
+                    <button className='group ml-auto flex cursor-pointer items-center gap-2 rounded-md bg-zinc-800 p-2 duration-150 hover:bg-zinc-700 hover:text-white'>
+                        <GoUpload className='group-hover:fill-white' />
+                        Import
+                    </button>
+                    <Link
+                        className='text-background flex cursor-pointer items-center gap-2 rounded-md bg-orange-300 p-2 duration-150 hover:bg-orange-200'
+                        scroll={false}
+                        href={`/projects/create`}
+                    >
+                        <GoPlus />
+                        Create
+                    </Link>
+                </div>
+                {hasProject ? (
+                    <div className='grid w-full grid-cols-1 gap-4 sm:grid-cols-2'>
+                        {listProjects}
+                    </div>
+                ) : (
+                    <div className='flex min-h-56 w-full items-center justify-center'>
+                        <h1 className='font-xl font-mono'>
+                            No Projects Found. Create or import one!
+                        </h1>
+                    </div>
+                )}
+            </main>
         </div>
     );
 }
-
-export { tempStorage };

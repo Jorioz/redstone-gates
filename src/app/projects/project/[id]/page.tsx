@@ -1,13 +1,13 @@
-"use client";
+'use client';
 
-import React, { useState, createContext, useRef, useEffect } from "react";
-import Sidebar from "@/app/components/specific/projects/Sidebar";
-import EditorSurface from "@/app/components/specific/projects/EditorSurface";
-import DraggableGate from "@/app/components/specific/projects/DraggableGate";
-import { useMousePos } from "@/app/hooks/useMousePos";
-import { Graph } from "@/lib/Graph";
-import { useParams } from "next/navigation";
-import { tempStorage } from "../page";
+import React, { useState, createContext, useRef, useEffect } from 'react';
+import Sidebar from '@/app/components/specific/projects/Sidebar';
+import EditorSurface from '@/app/components/specific/projects/EditorSurface';
+import DraggableGate from '@/app/components/specific/projects/DraggableGate';
+import { useMousePos } from '@/app/hooks/useMousePos';
+import { Graph } from '@/lib/Graph';
+import { useParams } from 'next/navigation';
+import { getProject } from '@/lib/utils/getProject';
 
 type ProjectContextType = {
     isMouseClicked: boolean;
@@ -37,11 +37,11 @@ export const ProjectContext = createContext<ProjectContextType>({
 
 export default function page() {
     const params = useParams();
-    const projectId = params.project as string;
+    const projectIdURL = params.id as string;
 
     const [isMouseClicked, setIsMouseClicked] = useState(false);
-    const [mouseX, setMouseX] = useState(0);
     const [mouseY, setMouseY] = useState(0);
+    const [mouseX, setMouseX] = useState(0);
     const [clickedItem, setClickedItem] = useState<string | null>(null);
     const pageRef = useRef<HTMLDivElement>(null);
 
@@ -58,20 +58,28 @@ export default function page() {
     }, [isMouseClicked]);
 
     useEffect(() => {
-        const existingGraph = tempStorage.get(projectId);
-        if (existingGraph) {
-            setGraph(existingGraph);
-            setValidProject(true);
-            console.log(`Now working in Project ID: ${projectId}`);
+        const projectData = getProject(projectIdURL);
+        if (projectData) {
+            try {
+                const projObjId = projectData.id;
+                if (projObjId.toString() == projectIdURL) {
+                    console.log('Got project: ', projObjId.toString());
+                    setValidProject(true);
+                }
+            } catch (error) {
+                console.error('Error prasing proj data:', error);
+                setValidProject(false);
+            }
         } else {
-            console.log(`No project found with ID: ${projectId}`);
+            console.log('Could not find project id');
+            setValidProject(false);
         }
         setLoading(false);
-    }, [projectId]);
+    }, [projectIdURL]);
 
     if (loading) {
         return (
-            <div className="w-svw h-svh flex items-center justify-center">
+            <div className='flex h-svh w-svw items-center justify-center'>
                 <div>Loading project...</div>
             </div>
         );
@@ -79,12 +87,12 @@ export default function page() {
 
     if (!isValidProject) {
         return (
-            <div className="w-svw h-svh flex items-center justify-center">
-                <div className="text-center">
-                    <h2 className="text-xl font-bold mb-4">
+            <div className='flex h-svh w-svw items-center justify-center'>
+                <div className='text-center'>
+                    <h2 className='mb-4 text-xl font-bold'>
                         Project Not Found
                     </h2>
-                    <p>No project exists with ID: {projectId}</p>
+                    <p>No project exists with ID: {projectIdURL}</p>
                     <p>Please create a new project.</p>
                 </div>
             </div>
@@ -92,7 +100,7 @@ export default function page() {
     }
 
     return (
-        <div className="w-svw h-svh flex" ref={pageRef}>
+        <div className='flex h-svh w-svw' ref={pageRef}>
             <ProjectContext.Provider
                 value={{
                     isMouseClicked,

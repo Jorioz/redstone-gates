@@ -1,4 +1,4 @@
-import { Input } from "@/lib/utils/Input";
+import { Input } from '@/lib/Input';
 
 interface GateInterface {
     id: number;

@@ -9,7 +9,7 @@ interface ProjectProps {
     modified?: string;
 }
 
-export default function Project({
+export default function ProjectWidget({
     id,
     name = 'projectTitle',
     description = '',

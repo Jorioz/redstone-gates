@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { Graph } from '@/lib/Graph';
 import { GoPlus, GoUpload } from 'react-icons/go';
-import Project from '../components/Project';
+import ProjectWidget from '../components/ProjectWidget';
 import Link from 'next/link';
 import { getProject } from '@/lib/utils/getProject';
 
@@ -36,7 +36,7 @@ export default function page() {
     }, []);
 
     const listProjects = projects.map((project) => (
-        <Project
+        <ProjectWidget
             key={project.id}
             id={project.id}
             name={project.name}

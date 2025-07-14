@@ -8,6 +8,7 @@ import { useMousePos } from '@/app/hooks/useMousePos';
 import { Graph } from '@/lib/Graph';
 import { useParams } from 'next/navigation';
 import { getProject } from '@/lib/utils/getProject';
+import Project from '@/lib/Project';
 
 type ProjectContextType = {
     isMouseClicked: boolean;
@@ -18,8 +19,7 @@ type ProjectContextType = {
     setMouseY: React.Dispatch<React.SetStateAction<number>>;
     clickedItem: string | null;
     setClickedItem: React.Dispatch<React.SetStateAction<string | null>>;
-    graph: Graph | null;
-    setGraph: React.Dispatch<React.SetStateAction<Graph | null>>;
+    workingProject: Project | null;
 };
 
 export const ProjectContext = createContext<ProjectContextType>({
@@ -31,8 +31,7 @@ export const ProjectContext = createContext<ProjectContextType>({
     setMouseY: () => {},
     clickedItem: null,
     setClickedItem: () => {},
-    graph: null,
-    setGraph: () => {},
+    workingProject: null,
 });
 
 export default function page() {
@@ -47,7 +46,7 @@ export default function page() {
 
     const [isValidProject, setValidProject] = useState(false);
     const [loading, setLoading] = useState(true);
-    const [graph, setGraph] = useState<Graph | null>(null);
+    const [workingProject, setWorkingProject] = useState<Project | null>(null);
 
     useMousePos(pageRef, setMouseX, setMouseY, isMouseClicked);
 
@@ -58,13 +57,14 @@ export default function page() {
     }, [isMouseClicked]);
 
     useEffect(() => {
-        const projectData = getProject(projectIdURL);
+        const projectData = getProject(projectIdURL); //Proj data is OBJ. should change this soon
         if (projectData) {
             try {
                 const projObjId = projectData.id;
                 if (projObjId.toString() == projectIdURL) {
                     console.log('Got project: ', projObjId.toString());
                     setValidProject(true);
+                    setWorkingProject(projectData);
                 }
             } catch (error) {
                 console.error('Error prasing proj data:', error);
@@ -111,8 +111,7 @@ export default function page() {
                     setMouseY,
                     clickedItem,
                     setClickedItem,
-                    graph,
-                    setGraph,
+                    workingProject,
                 }}
             >
                 <Sidebar />

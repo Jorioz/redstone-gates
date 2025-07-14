@@ -4,6 +4,8 @@ import React, { useState, createContext, useRef, useEffect } from 'react';
 import Sidebar from '@/app/components/specific/projects/Sidebar';
 import EditorSurface from '@/app/components/specific/projects/EditorSurface';
 import DraggableGate from '@/app/components/specific/projects/DraggableGate';
+import ProjectNotFound from '@/app/components/specific/projects/ProjectNotFound';
+
 import { useMousePos } from '@/app/hooks/useMousePos';
 import { Graph } from '@/lib/Graph';
 import { useParams } from 'next/navigation';
@@ -86,17 +88,7 @@ export default function page() {
     }
 
     if (!isValidProject) {
-        return (
-            <div className='flex h-svh w-svw items-center justify-center'>
-                <div className='text-center'>
-                    <h2 className='mb-4 text-xl font-bold'>
-                        Project Not Found
-                    </h2>
-                    <p>No project exists with ID: {projectIdURL}</p>
-                    <p>Please create a new project.</p>
-                </div>
-            </div>
-        );
+        return <ProjectNotFound projectId={projectIdURL} />;
     }
 
     return (

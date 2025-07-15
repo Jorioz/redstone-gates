@@ -5,6 +5,7 @@ import { GoPlus, GoUpload } from 'react-icons/go';
 import ProjectWidget from '../components/ProjectWidget';
 import Link from 'next/link';
 import { getProject } from '@/lib/utils/getProject';
+import verifyProject from '@/lib/utils/verifyProject';
 
 export default function page() {
     type ProjectType = { id: string; name: string; description: string };
@@ -18,6 +19,13 @@ export default function page() {
             for (let i = 0; i < localStorage.length; i++) {
                 const key = localStorage.key(i);
                 if (key) {
+                    const isValidProject = verifyProject({ key });
+                    if (!isValidProject) {
+                        console.warn(
+                            `Invalid Project found: ${key}. Remove from localStorage to dismiss this warning.`,
+                        );
+                        continue;
+                    }
                     const project = getProject(key);
                     if (project) {
                         foundProjects.push({

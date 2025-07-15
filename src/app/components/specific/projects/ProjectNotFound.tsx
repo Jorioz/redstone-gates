@@ -1,5 +1,7 @@
 import React from 'react';
 import { Button } from '@headlessui/react';
+import { GoArrowLeft } from 'react-icons/go';
+import Link from 'next/link';
 interface ProjectNotFoundProps {
     projectId: string;
 }
@@ -12,15 +14,18 @@ export default function ProjectNotFound({ projectId }: ProjectNotFoundProps) {
                     Project not found ;-;
                 </h2>
                 <p>
-                    Could not find a project with the ID:{' '}
+                    Could not load project with the ID:{' '}
                     <span className='text-amber-400'>{projectId}</span>
                 </p>
-                <p className='font-light opacity-50'>
+                <p className='text-xs font-light opacity-50'>
                     Double check the URL or create a new project.
                 </p>
-                <Button className='text-background mt-5 rounded-md bg-orange-300 p-2 duration-150 hover:bg-orange-200'>
-                    Go Back
-                </Button>
+                <Link href={'/projects'}>
+                    <Button className='text-background mt-5 flex w-full cursor-pointer items-center justify-center gap-3 rounded-md bg-orange-300 p-2 duration-150 hover:bg-orange-200'>
+                        <GoArrowLeft />
+                        Go to Projects
+                    </Button>
+                </Link>
             </div>
         </div>
     );

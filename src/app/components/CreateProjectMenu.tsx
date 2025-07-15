@@ -30,11 +30,18 @@ export default function CreateProjectMenu({ onClose }: CreateProjectProps) {
             return;
         }
         setIsCreating(true);
-        const id = Date.now();
+        const rawId = Date.now().toString().split('');
         const created = new Date();
         const projectGraph = new Graph();
 
         try {
+            const randomIdArr = [];
+            for (let i = 0; i < 6; i++) {
+                const randomIndex = Math.floor(Math.random() * rawId.length);
+                randomIdArr.push(rawId[randomIndex]);
+            }
+            const id = Number(randomIdArr.join(''));
+
             const success = await CreateProject(
                 id,
                 projectName,

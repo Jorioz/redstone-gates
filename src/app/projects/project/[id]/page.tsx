@@ -11,6 +11,7 @@ import { Graph } from '@/lib/Graph';
 import { useParams } from 'next/navigation';
 import { getProject } from '@/lib/utils/getProject';
 import Project from '@/lib/Project';
+import { GateType } from '@/lib/Gates';
 
 type ProjectContextType = {
     isMouseClicked: boolean;
@@ -19,8 +20,8 @@ type ProjectContextType = {
     mouseY: number;
     setMouseX: React.Dispatch<React.SetStateAction<number>>;
     setMouseY: React.Dispatch<React.SetStateAction<number>>;
-    clickedItem: string | null;
-    setClickedItem: React.Dispatch<React.SetStateAction<string | null>>;
+    clickedItem: GateType | null;
+    setClickedItem: React.Dispatch<React.SetStateAction<GateType | null>>;
     workingProject: Project | null;
 };
 
@@ -43,7 +44,7 @@ export default function Editor() {
     const [isMouseClicked, setIsMouseClicked] = useState(false);
     const [mouseY, setMouseY] = useState(0);
     const [mouseX, setMouseX] = useState(0);
-    const [clickedItem, setClickedItem] = useState<string | null>(null);
+    const [clickedItem, setClickedItem] = useState<GateType | null>(null);
     const pageRef = useRef<HTMLDivElement>(null);
 
     const [isValidProject, setValidProject] = useState(false);
@@ -111,7 +112,7 @@ export default function Editor() {
     }
 
     return (
-        <div className='flex h-svh w-svw' ref={pageRef}>
+        <div className='flex h-svh w-svw overflow-hidden' ref={pageRef}>
             <ProjectContext.Provider
                 value={{
                     isMouseClicked,

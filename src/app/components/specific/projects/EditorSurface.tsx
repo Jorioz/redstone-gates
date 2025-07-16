@@ -117,7 +117,7 @@ export default function EditorSurface() {
     ]);
 
     return (
-        <div className='relative w-full border-2' ref={editorRef}>
+        <div className='relative w-full' ref={editorRef}>
             <div className='absolute'>
                 <h1>EditorSurface</h1>
                 <h2>xpos: {Math.floor(mouseX)}</h2>

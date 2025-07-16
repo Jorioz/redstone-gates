@@ -4,7 +4,7 @@ import { useMousePos } from '@/app/hooks/useMousePos';
 import { ProjectContext } from '@/app/projects/project/[id]/page';
 import GateItem from './GateItem';
 import { createGate } from '@/lib/GateFactory';
-import { Gate } from '@/lib/Gates';
+import { GateType } from '@/lib/Gates';
 import { Graph } from '@/lib/Graph';
 
 export default function EditorSurface() {
@@ -48,30 +48,45 @@ export default function EditorSurface() {
         ) {
             let newGate;
             switch (prevClickedItem) {
-                case 'AND Gate':
-                    newGate = createGate(Gate.AND, workingProject.projectGraph);
-                    break;
-                case 'OR Gate':
-                    newGate = createGate(Gate.OR, workingProject.projectGraph);
-                    break;
-                case 'NOT Gate':
-                    newGate = createGate(Gate.NOT, workingProject.projectGraph);
-                    break;
-                case 'NAND Gate':
+                case GateType.AND:
                     newGate = createGate(
-                        Gate.NAND,
+                        GateType.AND,
                         workingProject.projectGraph,
                     );
                     break;
-                case 'NOR Gate':
-                    newGate = createGate(Gate.NOR, workingProject.projectGraph);
-                    break;
-                case 'XOR Gate':
-                    newGate = createGate(Gate.XOR, workingProject.projectGraph);
-                    break;
-                case 'XNOR Gate':
+                case GateType.OR:
                     newGate = createGate(
-                        Gate.XNOR,
+                        GateType.OR,
+                        workingProject.projectGraph,
+                    );
+                    break;
+                case GateType.NOT:
+                    newGate = createGate(
+                        GateType.NOT,
+                        workingProject.projectGraph,
+                    );
+                    break;
+                case GateType.NAND:
+                    newGate = createGate(
+                        GateType.NAND,
+                        workingProject.projectGraph,
+                    );
+                    break;
+                case GateType.NOR:
+                    newGate = createGate(
+                        GateType.NOR,
+                        workingProject.projectGraph,
+                    );
+                    break;
+                case GateType.XOR:
+                    newGate = createGate(
+                        GateType.XOR,
+                        workingProject.projectGraph,
+                    );
+                    break;
+                case GateType.XNOR:
+                    newGate = createGate(
+                        GateType.XNOR,
                         workingProject.projectGraph,
                     );
                     break;

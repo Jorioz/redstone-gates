@@ -9,22 +9,22 @@ function generateId(graph: Graph): number {
     return id;
 }
 
-export function createGate(type: Gates.Gate, graph: Graph) {
+export function createGate(type: Gates.GateType, graph: Graph) {
     const id = generateId(graph);
     switch (type) {
-        case Gates.Gate.AND:
+        case Gates.GateType.AND:
             return new Gates.AndGate(id);
-        case Gates.Gate.OR:
+        case Gates.GateType.OR:
             return new Gates.OrGate(id);
-        case Gates.Gate.NOT:
+        case Gates.GateType.NOT:
             return new Gates.NotGate(id);
-        case Gates.Gate.NAND:
+        case Gates.GateType.NAND:
             return new Gates.NandGate(id);
-        case Gates.Gate.NOR:
+        case Gates.GateType.NOR:
             return new Gates.NorGate(id);
-        case Gates.Gate.XOR:
+        case Gates.GateType.XOR:
             return new Gates.XorGate(id);
-        case Gates.Gate.XNOR:
+        case Gates.GateType.XNOR:
             return new Gates.XnorGate(id);
         default:
             throw new Error(`UNK. Gate: '${type}'`);

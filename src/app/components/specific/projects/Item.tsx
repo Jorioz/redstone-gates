@@ -1,9 +1,10 @@
 import React, { useRef, useEffect, useContext } from 'react';
 import { ProjectContext } from '@/app/projects//project/[id]/page';
 import { useMouseUpOutside } from '@/app/hooks/useMouseUpOutside';
+import { GateType } from '@/lib/Gates';
 
 interface ItemProps {
-    title: string;
+    title: GateType;
 }
 
 export default function Item({ title }: ItemProps) {

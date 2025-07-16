@@ -16,13 +16,16 @@ export default function EditorSurface() {
     const [gatePositions, setGatePositions] = useState<
         Map<number, { x: number; y: number }>
     >(new Map());
+    const [cursorType, setCursorType] = useState('cursor-default');
 
     const projectContext = useContext(ProjectContext);
-    const { isMouseClicked, clickedItem, workingProject } = projectContext;
+    const { isMouseClicked, clickedItem, workingProject, setIsMouseClicked } =
+        projectContext;
 
     useMousePos(editorRef, setMouseX, setMouseY, false);
 
     useEffect(() => {
+        // Set focus in bounds
         if (!editorRef.current) return;
 
         const isWithinBounds =
@@ -34,8 +37,21 @@ export default function EditorSurface() {
         setIsFocused(isWithinBounds);
     }, [mouseX, mouseY]);
 
+    const handleMouseCursorDown = (event: React.MouseEvent) => {
+        event.preventDefault();
+        if (isFocused) {
+            setCursorType('cursor-move');
+        } else {
+            setCursorType('cursor-default');
+        }
+    };
+
+    const handleMouseCursorUp = () => {
+        setCursorType('cursor-default');
+    };
+
     useEffect(() => {
-        // Drop Gesture
+        // Drop Gesture for item
         const wasItemClicked = prevClickedItem !== null;
         const isItemDropped = clickedItem === null;
         const isMouseReleased = !isMouseClicked;
@@ -117,20 +133,31 @@ export default function EditorSurface() {
     ]);
 
     return (
-        <div className='relative w-full' ref={editorRef}>
-            <div className='absolute'>
-                <h1>EditorSurface</h1>
-                <h2>xpos: {Math.floor(mouseX)}</h2>
-                <h2>ypos: {Math.floor(mouseY)}</h2>
-                <h2>Focused: {isFocused ? 'True' : 'False'}</h2>
-                <h2>Clicked Item: {clickedItem ? `${clickedItem}` : 'null'}</h2>
-                <h2>isClickedItem: {isMouseClicked ? 'True' : 'false'}</h2>
-            </div>
+        <div className='relative h-full w-full'>
+            <div
+                className={`aspect-square h-auto w-full scale-100 border-2 bg-zinc-950 ${cursorType}`}
+                ref={editorRef}
+                onMouseDown={handleMouseCursorDown}
+                onMouseUp={handleMouseCursorUp}
+            >
+                <div className='absolute'>
+                    <h1>EditorSurface</h1>
+                    <h2>xpos: {Math.floor(mouseX)}</h2>
+                    <h2>ypos: {Math.floor(mouseY)}</h2>
+                    <h2>Focused: {isFocused ? 'True' : 'False'}</h2>
+                    <h2>
+                        Clicked Item: {clickedItem ? `${clickedItem}` : 'null'}
+                    </h2>
+                    <h2>isMouseClicked: {isMouseClicked ? 'True' : 'false'}</h2>
+                </div>
 
-            <div>
-                {Array.from(gatePositions.entries()).map(([id, position]) => (
-                    <GateItem key={id} x={position.x} y={position.y} />
-                ))}
+                <div>
+                    {Array.from(gatePositions.entries()).map(
+                        ([id, position]) => (
+                            <GateItem key={id} x={position.x} y={position.y} />
+                        ),
+                    )}
+                </div>
             </div>
         </div>
     );

@@ -6,7 +6,7 @@ export default function Sidebar() {
     const items = Object.values(GateType);
 
     return (
-        <div className='h-full w-fit bg-slate-500 p-5'>
+        <div className='flex h-full flex-col gap-3 bg-zinc-800 p-3'>
             {items.map((title, index) => (
                 <Item key={index} title={title} />
             ))}

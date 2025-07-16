@@ -14,7 +14,7 @@ export default function EditorSurface() {
     const [isFocused, setIsFocused] = useState(false);
     const [prevClickedItem, setPrevClickedItem] = useState<string | null>(null);
     const [gatePositions, setGatePositions] = useState<
-        Map<number, { x: number; y: number }>
+        Map<number, { x: number; y: number; gateType: GateType }>
     >(new Map());
     const [cursorType, setCursorType] = useState('cursor-default');
 
@@ -114,7 +114,13 @@ export default function EditorSurface() {
                 workingProject.projectGraph.addGate(newGate);
                 setGatePositions(
                     (prev) =>
-                        new Map(prev.set(newGate.id, { x: mouseX, y: mouseY })),
+                        new Map(
+                            prev.set(newGate.id, {
+                                x: mouseX,
+                                y: mouseY,
+                                gateType: prevClickedItem as GateType,
+                            }),
+                        ),
                 );
                 console.log(
                     `Dropped ${prevClickedItem} with ID: ${newGate.id} at position (${mouseX}, ${mouseY})`,
@@ -154,7 +160,12 @@ export default function EditorSurface() {
                 <div>
                     {Array.from(gatePositions.entries()).map(
                         ([id, position]) => (
-                            <GateItem key={id} x={position.x} y={position.y} />
+                            <GateItem
+                                key={id}
+                                x={position.x}
+                                y={position.y}
+                                gateType={position.gateType}
+                            />
                         ),
                     )}
                 </div>

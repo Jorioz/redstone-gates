@@ -1,20 +1,54 @@
-import { Gate } from '@/lib/Gates';
 import React from 'react';
+import { GateType } from '@/lib/Gates';
+import {
+    GiLogicGateAnd,
+    GiLogicGateOr,
+    GiLogicGateNot,
+    GiLogicGateNand,
+    GiLogicGateNor,
+    GiLogicGateXor,
+    GiLogicGateNxor,
+} from 'react-icons/gi';
 
 interface GateItemProps {
     x: number;
     y: number;
+    gateType: GateType;
 }
 
-export default function GateItem({ x = 0, y = 0 }: GateItemProps) {
+export default function GateItem({ x = 0, y = 0, gateType }: GateItemProps) {
+    const ICON_SIZE = 48;
+    const renderIcon = () => {
+        switch (gateType) {
+            case GateType.AND:
+                return <GiLogicGateAnd size={ICON_SIZE} />;
+            case GateType.OR:
+                return <GiLogicGateOr size={ICON_SIZE} />;
+            case GateType.NOT:
+                return <GiLogicGateNot size={ICON_SIZE} />;
+            case GateType.NAND:
+                return <GiLogicGateNand size={ICON_SIZE} />;
+            case GateType.NOR:
+                return <GiLogicGateNor size={ICON_SIZE} />;
+            case GateType.XOR:
+                return <GiLogicGateXor size={ICON_SIZE} />;
+            case GateType.XNOR:
+                return <GiLogicGateNxor size={ICON_SIZE} />;
+            default:
+                return null;
+        }
+    };
+
     return (
         <div
-            className='absolute h-10 w-10 rounded-full bg-green-400'
+            className='absolute z-10 h-fit w-fit items-center justify-center'
             style={{
                 left: `${x}px`,
                 top: `${y}px`,
                 transform: 'translate(-50%, -50%)',
             }}
-        ></div>
+        >
+            {renderIcon() || 'unk.'}
+        </div>
     );
 }

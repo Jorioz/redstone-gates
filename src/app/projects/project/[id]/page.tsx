@@ -36,7 +36,7 @@ export const ProjectContext = createContext<ProjectContextType>({
     workingProject: null,
 });
 
-export default function page() {
+export default function Editor() {
     const params = useParams();
     const projectIdURL = params.id as string;
 
@@ -59,14 +59,33 @@ export default function page() {
     }, [isMouseClicked]);
 
     useEffect(() => {
-        const projectData = getProject(projectIdURL); //Proj data is OBJ. should change this soon
-        if (projectData) {
+        const projectObj = getProject(projectIdURL);
+        if (projectObj) {
             try {
-                const projObjId = projectData.id;
+                const projObjId = projectObj.id;
                 if (projObjId.toString() == projectIdURL) {
                     console.log('Got project: ', projObjId.toString());
+
+                    // Graph reassmble
+                    const graphReconstruct = new Graph(
+                        projectObj.projectGraph.id,
+                    );
+                    graphReconstruct.gates = new Map(
+                        Object.entries(projectObj.projectGraph.gates).map(
+                            ([key, value]) => [Number(key), value],
+                        ),
+                    );
+                    graphReconstruct.connections = new Map(
+                        Object.entries(projectObj.projectGraph.connections).map(
+                            ([key, value]) => [Number(key), value],
+                        ),
+                    );
+
+                    setWorkingProject({
+                        ...projectObj,
+                        projectGraph: graphReconstruct,
+                    });
                     setValidProject(true);
-                    setWorkingProject(projectData);
                 }
             } catch (error) {
                 console.error('Error prasing proj data:', error);

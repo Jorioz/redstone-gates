@@ -5,6 +5,7 @@ import { ProjectContext } from '@/app/projects/project/[id]/page';
 import GateItem from './GateItem';
 import { createGate } from '@/lib/GateFactory';
 import { Gate } from '@/lib/Gates';
+import { Graph } from '@/lib/Graph';
 
 export default function EditorSurface() {
     const editorRef = useRef<HTMLDivElement>(null);
@@ -17,7 +18,7 @@ export default function EditorSurface() {
     >(new Map());
 
     const projectContext = useContext(ProjectContext);
-    const { isMouseClicked, clickedItem, graph, setGraph } = projectContext;
+    const { isMouseClicked, clickedItem, workingProject } = projectContext;
 
     useMousePos(editorRef, setMouseX, setMouseY, false);
 
@@ -43,36 +44,43 @@ export default function EditorSurface() {
             isItemDropped &&
             isMouseReleased &&
             isFocused &&
-            graph
+            workingProject
         ) {
             let newGate;
             switch (prevClickedItem) {
                 case 'AND Gate':
-                    newGate = createGate(Gate.AND, graph);
+                    newGate = createGate(Gate.AND, workingProject.projectGraph);
                     break;
                 case 'OR Gate':
-                    newGate = createGate(Gate.OR, graph);
+                    newGate = createGate(Gate.OR, workingProject.projectGraph);
                     break;
                 case 'NOT Gate':
-                    newGate = createGate(Gate.NOT, graph);
+                    newGate = createGate(Gate.NOT, workingProject.projectGraph);
                     break;
                 case 'NAND Gate':
-                    newGate = createGate(Gate.NAND, graph);
+                    newGate = createGate(
+                        Gate.NAND,
+                        workingProject.projectGraph,
+                    );
                     break;
                 case 'NOR Gate':
-                    newGate = createGate(Gate.NOR, graph);
+                    newGate = createGate(Gate.NOR, workingProject.projectGraph);
                     break;
                 case 'XOR Gate':
-                    newGate = createGate(Gate.XOR, graph);
+                    newGate = createGate(Gate.XOR, workingProject.projectGraph);
                     break;
                 case 'XNOR Gate':
-                    newGate = createGate(Gate.XNOR, graph);
+                    newGate = createGate(
+                        Gate.XNOR,
+                        workingProject.projectGraph,
+                    );
                     break;
                 default:
                     newGate = undefined;
             }
+
             if (newGate) {
-                graph.addGate(newGate);
+                workingProject.projectGraph.addGate(newGate);
                 setGatePositions(
                     (prev) =>
                         new Map(prev.set(newGate.id, { x: mouseX, y: mouseY })),
@@ -87,13 +95,11 @@ export default function EditorSurface() {
         clickedItem,
         isMouseClicked,
         isFocused,
-        graph,
+        workingProject,
         mouseX,
         mouseY,
         prevClickedItem,
     ]);
-
-    const gatesArray = graph ? Array.from(graph.gates.values()) : [];
 
     return (
         <div className='relative w-full border-2' ref={editorRef}>
@@ -107,15 +113,9 @@ export default function EditorSurface() {
             </div>
 
             <div>
-                {gatesArray.map((gate) => {
-                    const position = gatePositions.get(gate.id) || {
-                        x: 0,
-                        y: 0,
-                    };
-                    return (
-                        <GateItem key={gate.id} x={position.x} y={position.y} />
-                    );
-                })}
+                {Array.from(gatePositions.entries()).map(([id, position]) => (
+                    <GateItem key={id} x={position.x} y={position.y} />
+                ))}
             </div>
         </div>
     );

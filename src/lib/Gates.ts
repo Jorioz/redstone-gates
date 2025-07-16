@@ -1,7 +1,7 @@
 import { LogicGate } from '@/lib/LogicGate';
 import { Input } from '@/lib/Input';
 
-export enum Gate {
+export enum GateType {
     AND = 'AND',
     OR = 'OR',
     NOT = 'NOT',

@@ -1,19 +1,12 @@
-import React, { useState, useContext } from "react";
-import Item from "@/app/components/specific/projects/Item";
+import React, { useState, useContext } from 'react';
+import Item from '@/app/components/specific/projects/Item';
+import { GateType } from '@/lib/Gates';
 
 export default function Sidebar() {
-    const items = [
-        "AND Gate",
-        "OR Gate",
-        "NOT Gate",
-        "NAND Gate",
-        "NOR Gate",
-        "XOR Gate",
-        "XNOR Gate",
-    ];
+    const items = Object.values(GateType);
 
     return (
-        <div className="bg-slate-500 w-fit h-full p-5 ">
+        <div className='absolute z-20 flex h-full flex-col gap-3 bg-zinc-800 p-3 shadow-xl'>
             {items.map((title, index) => (
                 <Item key={index} title={title} />
             ))}

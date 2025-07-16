@@ -11,6 +11,7 @@ import { Graph } from '@/lib/Graph';
 import { useParams } from 'next/navigation';
 import { getProject } from '@/lib/utils/getProject';
 import Project from '@/lib/Project';
+import { GateType } from '@/lib/Gates';
 
 type ProjectContextType = {
     isMouseClicked: boolean;
@@ -19,8 +20,8 @@ type ProjectContextType = {
     mouseY: number;
     setMouseX: React.Dispatch<React.SetStateAction<number>>;
     setMouseY: React.Dispatch<React.SetStateAction<number>>;
-    clickedItem: string | null;
-    setClickedItem: React.Dispatch<React.SetStateAction<string | null>>;
+    clickedItem: GateType | null;
+    setClickedItem: React.Dispatch<React.SetStateAction<GateType | null>>;
     workingProject: Project | null;
 };
 
@@ -36,14 +37,14 @@ export const ProjectContext = createContext<ProjectContextType>({
     workingProject: null,
 });
 
-export default function page() {
+export default function Editor() {
     const params = useParams();
     const projectIdURL = params.id as string;
 
     const [isMouseClicked, setIsMouseClicked] = useState(false);
     const [mouseY, setMouseY] = useState(0);
     const [mouseX, setMouseX] = useState(0);
-    const [clickedItem, setClickedItem] = useState<string | null>(null);
+    const [clickedItem, setClickedItem] = useState<GateType | null>(null);
     const pageRef = useRef<HTMLDivElement>(null);
 
     const [isValidProject, setValidProject] = useState(false);
@@ -59,14 +60,33 @@ export default function page() {
     }, [isMouseClicked]);
 
     useEffect(() => {
-        const projectData = getProject(projectIdURL); //Proj data is OBJ. should change this soon
-        if (projectData) {
+        const projectObj = getProject(projectIdURL);
+        if (projectObj) {
             try {
-                const projObjId = projectData.id;
+                const projObjId = projectObj.id;
                 if (projObjId.toString() == projectIdURL) {
                     console.log('Got project: ', projObjId.toString());
+
+                    // Graph reassmble
+                    const graphReconstruct = new Graph(
+                        projectObj.projectGraph.id,
+                    );
+                    graphReconstruct.gates = new Map(
+                        Object.entries(projectObj.projectGraph.gates).map(
+                            ([key, value]) => [Number(key), value],
+                        ),
+                    );
+                    graphReconstruct.connections = new Map(
+                        Object.entries(projectObj.projectGraph.connections).map(
+                            ([key, value]) => [Number(key), value],
+                        ),
+                    );
+
+                    setWorkingProject({
+                        ...projectObj,
+                        projectGraph: graphReconstruct,
+                    });
                     setValidProject(true);
-                    setWorkingProject(projectData);
                 }
             } catch (error) {
                 console.error('Error prasing proj data:', error);
@@ -92,7 +112,7 @@ export default function page() {
     }
 
     return (
-        <div className='flex h-svh w-svw' ref={pageRef}>
+        <div className='flex h-svh w-svw overflow-hidden' ref={pageRef}>
             <ProjectContext.Provider
                 value={{
                     isMouseClicked,

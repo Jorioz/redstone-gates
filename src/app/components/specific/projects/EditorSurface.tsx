@@ -17,6 +17,15 @@ export default function EditorSurface() {
         Map<number, { x: number; y: number; gateType: GateType }>
     >(new Map());
     const [cursorType, setCursorType] = useState('cursor-default');
+    const [clickOrigin, setClickOrigin] = useState<{
+        x: number;
+        y: number;
+    } | null>(null);
+    const [delta, setDelta] = useState<{ x: number; y: number } | null>(null);
+    const [cumulativePosition, setCumulativePosition] = useState<{
+        x: number;
+        y: number;
+    }>({ x: 0, y: 0 });
 
     const projectContext = useContext(ProjectContext);
     const { isMouseClicked, clickedItem, workingProject, setIsMouseClicked } =
@@ -37,17 +46,41 @@ export default function EditorSurface() {
         setIsFocused(isWithinBounds);
     }, [mouseX, mouseY]);
 
-    const handleMouseCursorDown = (event: React.MouseEvent) => {
+    const handleMouseDown = (event: React.MouseEvent) => {
+        // capture clicked origin for disp.
         event.preventDefault();
         if (isFocused) {
             setCursorType('cursor-move');
+            setClickOrigin({
+                x: event.clientX,
+                y: event.clientY,
+            });
         } else {
             setCursorType('cursor-default');
         }
     };
 
-    const handleMouseCursorUp = () => {
+    const handleMouseUp = () => {
+        // save plane position & reset click origin
+        if (delta) {
+            setCumulativePosition((prev) => ({
+                x: prev.x + delta.x,
+                y: prev.y + delta.y,
+            }));
+        }
+        setClickOrigin(null);
+        setDelta(null);
         setCursorType('cursor-default');
+    };
+
+    const handleMouseMove = (event: React.MouseEvent) => {
+        // calc displacement
+        if (isFocused && clickOrigin) {
+            const deltaX = event.clientX - clickOrigin.x;
+            const deltaY = event.clientY - clickOrigin.y;
+
+            setDelta({ x: deltaX, y: deltaY });
+        }
     };
 
     useEffect(() => {
@@ -141,10 +174,17 @@ export default function EditorSurface() {
     return (
         <div className='relative h-full w-full'>
             <div
-                className={`aspect-square h-auto w-full scale-100 border-2 bg-zinc-950 ${cursorType}`}
+                className={`absolute aspect-square h-auto w-full border-2 ${cursorType} bg-gradient-to-r from-violet-600 to-indigo-600`}
                 ref={editorRef}
-                onMouseDown={handleMouseCursorDown}
-                onMouseUp={handleMouseCursorUp}
+                onMouseDown={handleMouseDown}
+                onMouseUp={handleMouseUp}
+                onMouseMove={handleMouseMove}
+                style={{
+                    transform:
+                        clickOrigin && delta
+                            ? `translate(${cumulativePosition.x + delta.x}px, ${cumulativePosition.y + delta.y}px)`
+                            : `translate(${cumulativePosition.x}px, ${cumulativePosition.y}px)`,
+                }}
             >
                 <div className='absolute'>
                     <h1>EditorSurface</h1>

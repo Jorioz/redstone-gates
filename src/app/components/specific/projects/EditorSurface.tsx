@@ -173,8 +173,11 @@ export default function EditorSurface() {
 
     return (
         <div className='relative h-full w-full'>
+            <div className='absolute top-10 left-50 font-mono opacity-50'>
+                ⊂(◉‿◉)つ
+            </div>
             <div
-                className={`absolute aspect-square h-auto w-full border-2 ${cursorType} bg-gradient-to-r from-violet-600 to-indigo-600`}
+                className={`absolute h-[3000px] w-[3000px] border-2 border-zinc-800 ${cursorType} top-1/2 left-1/2 -translate-1/2 rounded-lg bg-[conic-gradient(#18181b_90deg,_#27272a_90deg_180deg,_#18181b_180deg_270deg,_#27272a_270deg)] bg-[length:60px_60px] bg-top-left bg-repeat`}
                 ref={editorRef}
                 onMouseDown={handleMouseDown}
                 onMouseUp={handleMouseUp}
@@ -186,17 +189,6 @@ export default function EditorSurface() {
                             : `translate(${cumulativePosition.x}px, ${cumulativePosition.y}px)`,
                 }}
             >
-                <div className='absolute'>
-                    <h1>EditorSurface</h1>
-                    <h2>xpos: {Math.floor(mouseX)}</h2>
-                    <h2>ypos: {Math.floor(mouseY)}</h2>
-                    <h2>Focused: {isFocused ? 'True' : 'False'}</h2>
-                    <h2>
-                        Clicked Item: {clickedItem ? `${clickedItem}` : 'null'}
-                    </h2>
-                    <h2>isMouseClicked: {isMouseClicked ? 'True' : 'false'}</h2>
-                </div>
-
                 <div>
                     {Array.from(gatePositions.entries()).map(
                         ([id, position]) => (

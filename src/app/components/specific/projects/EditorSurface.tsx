@@ -79,7 +79,51 @@ export default function EditorSurface() {
             const deltaX = event.clientX - clickOrigin.x;
             const deltaY = event.clientY - clickOrigin.y;
 
-            setDelta({ x: deltaX, y: deltaY });
+            // Apply constraints directly before setting state
+            const PADDING = 100;
+            let fixedDelta = { x: deltaX, y: deltaY };
+
+            if (editorRef.current) {
+                const editorPos = editorRef.current.getBoundingClientRect();
+                const expectedPos = {
+                    top: editorPos.top + deltaY - cumulativePosition.y,
+                    bottom: editorPos.bottom + deltaY - cumulativePosition.y,
+                    left: editorPos.left + deltaX - cumulativePosition.x,
+                    right: editorPos.right + deltaX - cumulativePosition.x,
+                };
+
+                const topBound = PADDING;
+                const bottomBound = window.innerHeight - PADDING;
+                const leftBound = PADDING;
+                const rightBound = window.innerWidth - PADDING;
+
+                if (expectedPos.top > topBound) {
+                    fixedDelta.y = Math.min(
+                        deltaY,
+                        topBound - editorPos.top + cumulativePosition.y,
+                    );
+                }
+                if (expectedPos.bottom < bottomBound) {
+                    fixedDelta.y = Math.max(
+                        deltaY,
+                        bottomBound - editorPos.bottom + cumulativePosition.y,
+                    );
+                }
+                if (expectedPos.left > leftBound) {
+                    fixedDelta.x = Math.min(
+                        deltaX,
+                        leftBound - editorPos.left + cumulativePosition.x,
+                    );
+                }
+                if (expectedPos.right < rightBound) {
+                    fixedDelta.x = Math.max(
+                        deltaX,
+                        rightBound - editorPos.right + cumulativePosition.x,
+                    );
+                }
+            }
+
+            setDelta(fixedDelta);
         }
     };
 

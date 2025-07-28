@@ -27,6 +27,8 @@ export default function EditorSurface() {
         y: number;
     }>({ x: 0, y: 0 });
 
+    const [mouseStartTime, setMouseStartTime] = useState<Date | null>(null);
+
     const projectContext = useContext(ProjectContext);
     const { isMouseClicked, clickedItem, workingProject, setIsMouseClicked } =
         projectContext;
@@ -68,9 +70,17 @@ export default function EditorSurface() {
                 y: prev.y + delta.y,
             }));
         }
+
+        if (mouseStartTime) {
+            const release = new Date();
+            const time = release.getTime() - mouseStartTime.getTime();
+            console.log(`Held mouse for ${time} ms`);
+        }
+
         setClickOrigin(null);
         setDelta(null);
         setCursorType('cursor-default');
+        setMouseStartTime(null);
     };
 
     const handleMouseMove = (event: React.MouseEvent) => {
@@ -78,52 +88,43 @@ export default function EditorSurface() {
         if (isFocused && clickOrigin) {
             const deltaX = event.clientX - clickOrigin.x;
             const deltaY = event.clientY - clickOrigin.y;
+            setDelta({ x: deltaX, y: deltaY });
+            checkCollision();
+        }
+        // Set time for initial mouse move
+        if (delta && !mouseStartTime) {
+            setMouseStartTime(new Date());
+        }
+    };
 
-            // Apply constraints directly before setting state
-            const PADDING = 100;
-            let fixedDelta = { x: deltaX, y: deltaY };
+    const checkCollision = () => {
+        if (!editorRef.current || !mouseStartTime || !delta) return;
+        const PADDING = 100;
+        const editorSurface = editorRef.current.getBoundingClientRect();
+        const topBound = PADDING;
+        const bottomBound = window.innerHeight - PADDING;
+        const leftBound = PADDING;
+        const rightBound = window.innerWidth - PADDING;
 
-            if (editorRef.current) {
-                const editorPos = editorRef.current.getBoundingClientRect();
-                const expectedPos = {
-                    top: editorPos.top + deltaY - cumulativePosition.y,
-                    bottom: editorPos.bottom + deltaY - cumulativePosition.y,
-                    left: editorPos.left + deltaX - cumulativePosition.x,
-                    right: editorPos.right + deltaX - cumulativePosition.x,
-                };
+        const now = new Date();
+        const collideTime = now.getTime() - mouseStartTime.getTime();
+        if (collideTime === 0) return;
 
-                const topBound = PADDING;
-                const bottomBound = window.innerHeight - PADDING;
-                const leftBound = PADDING;
-                const rightBound = window.innerWidth - PADDING;
-
-                if (expectedPos.top > topBound) {
-                    fixedDelta.y = Math.min(
-                        deltaY,
-                        topBound - editorPos.top + cumulativePosition.y,
-                    );
-                }
-                if (expectedPos.bottom < bottomBound) {
-                    fixedDelta.y = Math.max(
-                        deltaY,
-                        bottomBound - editorPos.bottom + cumulativePosition.y,
-                    );
-                }
-                if (expectedPos.left > leftBound) {
-                    fixedDelta.x = Math.min(
-                        deltaX,
-                        leftBound - editorPos.left + cumulativePosition.x,
-                    );
-                }
-                if (expectedPos.right < rightBound) {
-                    fixedDelta.x = Math.max(
-                        deltaX,
-                        rightBound - editorPos.right + cumulativePosition.x,
-                    );
-                }
-            }
-
-            setDelta(fixedDelta);
+        if (editorSurface.top >= topBound) {
+            const yVelocity = delta.y / collideTime;
+            console.log('Top collision velocity:', yVelocity);
+        }
+        if (editorSurface.bottom <= bottomBound) {
+            const yVelocity = delta.y / collideTime;
+            console.log('Bottom collision velocity:', yVelocity);
+        }
+        if (editorSurface.left >= leftBound) {
+            const xVelocity = delta.x / collideTime;
+            console.log('Left collision velocity: ', xVelocity);
+        }
+        if (editorSurface.right <= rightBound) {
+            const xVelocity = delta.x / collideTime;
+            console.log('Right collision velocity: ', xVelocity);
         }
     };
 

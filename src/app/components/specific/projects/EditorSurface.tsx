@@ -26,6 +26,17 @@ export default function EditorSurface() {
         x: number;
         y: number;
     }>({ x: 0, y: 0 });
+    const [isCollided, setIsCollided] = useState<{
+        top: boolean;
+        bottom: boolean;
+        left: boolean;
+        right: boolean;
+    }>({
+        top: false,
+        bottom: false,
+        left: false,
+        right: false,
+    });
 
     const projectContext = useContext(ProjectContext);
     const { isMouseClicked, clickedItem, workingProject, setIsMouseClicked } =
@@ -47,7 +58,7 @@ export default function EditorSurface() {
     }, [mouseX, mouseY]);
 
     const handleMouseDown = (event: React.MouseEvent) => {
-        // capture clicked origin for disp.
+        // capture clicked origin for displacement
         event.preventDefault();
         if (isFocused) {
             setCursorType('cursor-move');
@@ -68,6 +79,7 @@ export default function EditorSurface() {
                 y: prev.y + delta.y,
             }));
         }
+
         setClickOrigin(null);
         setDelta(null);
         setCursorType('cursor-default');
@@ -75,11 +87,64 @@ export default function EditorSurface() {
 
     const handleMouseMove = (event: React.MouseEvent) => {
         // calc displacement
-        if (isFocused && clickOrigin) {
-            const deltaX = event.clientX - clickOrigin.x;
-            const deltaY = event.clientY - clickOrigin.y;
+        let deltaX = 0;
+        let deltaY = 0;
 
-            setDelta({ x: deltaX, y: deltaY });
+        if (isFocused && clickOrigin) {
+            deltaX = event.clientX - clickOrigin.x;
+            deltaY = event.clientY - clickOrigin.y;
+        }
+
+        if (delta) {
+            checkBoundaryCollision();
+            if (isCollided.top && deltaY > 0) {
+                deltaY = delta.y || 0;
+            }
+            if (isCollided.left && deltaX > 0) {
+                deltaX = delta.x || 0;
+            }
+            if (isCollided.bottom && deltaY < 0) {
+                deltaY = delta.y || 0;
+            }
+            if (isCollided.right && deltaX < 0) {
+                deltaX = delta.x || 0;
+            }
+        }
+        setDelta({ x: deltaX, y: deltaY });
+    };
+
+    const checkBoundaryCollision = () => {
+        if (!editorRef.current || !delta) return;
+        const editor = editorRef.current?.getBoundingClientRect();
+        const PADDING = 100;
+
+        const topBound = PADDING;
+        const leftBound = PADDING;
+        const bottomBound = window.innerHeight - PADDING;
+        const rightBound = window.innerWidth - PADDING;
+
+        if (editor.top >= topBound) {
+            setIsCollided((prev) => ({ ...prev, top: true }));
+        } else {
+            setIsCollided((prev) => ({ ...prev, top: false }));
+        }
+
+        if (editor.left >= leftBound) {
+            setIsCollided((prev) => ({ ...prev, left: true }));
+        } else {
+            setIsCollided((prev) => ({ ...prev, left: false }));
+        }
+
+        if (editor.bottom <= bottomBound) {
+            setIsCollided((prev) => ({ ...prev, bottom: true }));
+        } else {
+            setIsCollided((prev) => ({ ...prev, bottom: false }));
+        }
+
+        if (editor.right <= rightBound) {
+            setIsCollided((prev) => ({ ...prev, right: true }));
+        } else {
+            setIsCollided((prev) => ({ ...prev, right: false }));
         }
     };
 
@@ -173,8 +238,11 @@ export default function EditorSurface() {
 
     return (
         <div className='relative h-full w-full'>
+            <div className='absolute top-10 left-50 font-mono opacity-50'>
+                ⊂(◉‿◉)つ
+            </div>
             <div
-                className={`absolute aspect-square h-auto w-full border-2 ${cursorType} bg-gradient-to-r from-violet-600 to-indigo-600`}
+                className={`absolute h-[3000px] w-[3000px] border-2 border-zinc-800 ${cursorType} top-1/2 left-1/2 -translate-1/2 rounded-lg bg-[conic-gradient(#18181b_90deg,_#27272a_90deg_180deg,_#18181b_180deg_270deg,_#27272a_270deg)] bg-[length:60px_60px] bg-top-left bg-repeat`}
                 ref={editorRef}
                 onMouseDown={handleMouseDown}
                 onMouseUp={handleMouseUp}
@@ -186,17 +254,6 @@ export default function EditorSurface() {
                             : `translate(${cumulativePosition.x}px, ${cumulativePosition.y}px)`,
                 }}
             >
-                <div className='absolute'>
-                    <h1>EditorSurface</h1>
-                    <h2>xpos: {Math.floor(mouseX)}</h2>
-                    <h2>ypos: {Math.floor(mouseY)}</h2>
-                    <h2>Focused: {isFocused ? 'True' : 'False'}</h2>
-                    <h2>
-                        Clicked Item: {clickedItem ? `${clickedItem}` : 'null'}
-                    </h2>
-                    <h2>isMouseClicked: {isMouseClicked ? 'True' : 'false'}</h2>
-                </div>
-
                 <div>
                     {Array.from(gatePositions.entries()).map(
                         ([id, position]) => (

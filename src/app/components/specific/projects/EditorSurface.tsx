@@ -39,8 +39,14 @@ export default function EditorSurface() {
     });
 
     const projectContext = useContext(ProjectContext);
-    const { isMouseClicked, clickedItem, workingProject, setIsMouseClicked } =
-        projectContext;
+    const {
+        isMouseClicked,
+        clickedItem,
+        workingProject,
+        setIsMouseClicked,
+        scale,
+        setScale,
+    } = projectContext;
 
     useMousePos(editorRef, setMouseX, setMouseY, false);
 
@@ -147,6 +153,26 @@ export default function EditorSurface() {
             setIsCollided((prev) => ({ ...prev, right: false }));
         }
     };
+
+    const handleWheel = (event: WheelEvent) => {
+        event.preventDefault();
+        const scaleVal = 0.5;
+        const updatedScale =
+            event.deltaY > 0
+                ? Math.max(0.5, scale - scaleVal)
+                : Math.min(3, scale + scaleVal);
+        setScale(updatedScale);
+        console.log('Scale: ', scale);
+    };
+
+    useEffect(() => {
+        if (!editorRef.current) return;
+        editorRef.current.addEventListener('wheel', handleWheel);
+
+        return () => {
+            editorRef.current?.removeEventListener('wheel', handleWheel);
+        };
+    }, [scale]);
 
     useEffect(() => {
         // Drop Gesture for item

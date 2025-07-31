@@ -274,10 +274,12 @@ export default function EditorSurface() {
                 onMouseUp={handleMouseUp}
                 onMouseMove={handleMouseMove}
                 style={{
-                    transform:
+                    transform: `scale(${scale}) ${
                         clickOrigin && delta
                             ? `translate(${cumulativePosition.x + delta.x}px, ${cumulativePosition.y + delta.y}px)`
-                            : `translate(${cumulativePosition.x}px, ${cumulativePosition.y}px)`,
+                            : `translate(${cumulativePosition.x}px, ${cumulativePosition.y}px)`
+                    }`,
+                    transformOrigin: 'center',
                 }}
             >
                 <div>

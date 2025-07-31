@@ -17,12 +17,12 @@ export default function Sidebar() {
                 <Item key={index} title={title} />
             ))}
             <button
-                className='absolute top-1/2 left-full z-20 -translate-y-1/2 rounded-r-md bg-zinc-800 px-1 py-10 hover:cursor-pointer'
+                className='group absolute top-1/2 left-full z-20 -translate-y-1/2 rounded-r-md bg-zinc-800 px-1 py-10 hover:cursor-pointer'
                 onClick={() => setIsMenuVisible(!isMenuVisible)}
             >
                 <GoTriangleLeft
                     size={32}
-                    className={`${!isMenuVisible ? 'rotate-180' : ''} duration-200`}
+                    className={`${!isMenuVisible ? 'rotate-180' : ''} duration-200 group-hover:fill-orange-300`}
                 />
             </button>
         </div>

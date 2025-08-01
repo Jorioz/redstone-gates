@@ -23,6 +23,8 @@ type ProjectContextType = {
     clickedItem: GateType | null;
     setClickedItem: React.Dispatch<React.SetStateAction<GateType | null>>;
     workingProject: Project | null;
+    scale: number;
+    setScale: React.Dispatch<React.SetStateAction<number>>;
 };
 
 export const ProjectContext = createContext<ProjectContextType>({
@@ -35,6 +37,8 @@ export const ProjectContext = createContext<ProjectContextType>({
     clickedItem: null,
     setClickedItem: () => {},
     workingProject: null,
+    scale: 1,
+    setScale: () => {},
 });
 
 export default function Editor() {
@@ -50,6 +54,7 @@ export default function Editor() {
     const [isValidProject, setValidProject] = useState(false);
     const [loading, setLoading] = useState(true);
     const [workingProject, setWorkingProject] = useState<Project | null>(null);
+    const [scale, setScale] = useState(1);
 
     useMousePos(pageRef, setMouseX, setMouseY, isMouseClicked);
 
@@ -124,6 +129,8 @@ export default function Editor() {
                     clickedItem,
                     setClickedItem,
                     workingProject,
+                    scale,
+                    setScale,
                 }}
             >
                 <Sidebar />

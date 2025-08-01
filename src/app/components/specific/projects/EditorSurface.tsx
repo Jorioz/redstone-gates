@@ -39,10 +39,16 @@ export default function EditorSurface() {
     });
 
     const projectContext = useContext(ProjectContext);
-    const { isMouseClicked, clickedItem, workingProject, setIsMouseClicked } =
-        projectContext;
+    const {
+        isMouseClicked,
+        clickedItem,
+        workingProject,
+        setIsMouseClicked,
+        scale,
+        setScale,
+    } = projectContext;
 
-    useMousePos(editorRef, setMouseX, setMouseY, false);
+    useMousePos(editorRef, setMouseX, setMouseY, false, isMouseClicked, scale);
 
     useEffect(() => {
         // Set focus in bounds
@@ -91,8 +97,8 @@ export default function EditorSurface() {
         let deltaY = 0;
 
         if (isFocused && clickOrigin) {
-            deltaX = event.clientX - clickOrigin.x;
-            deltaY = event.clientY - clickOrigin.y;
+            deltaX = (event.clientX - clickOrigin.x) / scale;
+            deltaY = (event.clientY - clickOrigin.y) / scale;
         }
 
         if (delta) {
@@ -115,7 +121,7 @@ export default function EditorSurface() {
 
     const checkBoundaryCollision = () => {
         if (!editorRef.current || !delta) return;
-        const editor = editorRef.current?.getBoundingClientRect();
+        const editor = editorRef.current.getBoundingClientRect();
         const PADDING = 100;
 
         const topBound = PADDING;
@@ -147,6 +153,26 @@ export default function EditorSurface() {
             setIsCollided((prev) => ({ ...prev, right: false }));
         }
     };
+
+    const handleWheel = (event: WheelEvent) => {
+        event.preventDefault();
+        const scaleVal = 0.5;
+        const updatedScale =
+            event.deltaY > 0
+                ? Math.max(1, scale - scaleVal)
+                : Math.min(3, scale + scaleVal);
+        setScale(updatedScale);
+        console.log('Scale: ', scale);
+    };
+
+    useEffect(() => {
+        if (!editorRef.current) return;
+        editorRef.current.addEventListener('wheel', handleWheel);
+
+        return () => {
+            editorRef.current?.removeEventListener('wheel', handleWheel);
+        };
+    }, [scale]);
 
     useEffect(() => {
         // Drop Gesture for item
@@ -248,10 +274,11 @@ export default function EditorSurface() {
                 onMouseUp={handleMouseUp}
                 onMouseMove={handleMouseMove}
                 style={{
-                    transform:
+                    transform: ` scale(${scale}) ${
                         clickOrigin && delta
                             ? `translate(${cumulativePosition.x + delta.x}px, ${cumulativePosition.y + delta.y}px)`
-                            : `translate(${cumulativePosition.x}px, ${cumulativePosition.y}px)`,
+                            : `translate(${cumulativePosition.x}px, ${cumulativePosition.y}px)`
+                    }`,
                 }}
             >
                 <div>

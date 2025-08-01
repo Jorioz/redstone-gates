@@ -13,8 +13,9 @@ import {
 
 export default function DraggableGate() {
     const projectContext = useContext(ProjectContext);
-    const { isMouseClicked, mouseX, mouseY, clickedItem } = projectContext;
-    const ICON_SIZE = 48;
+    const { isMouseClicked, mouseX, mouseY, clickedItem, scale } =
+        projectContext;
+    const ICON_SIZE = 48 * scale;
 
     const renderIcon = () => {
         switch (clickedItem) {

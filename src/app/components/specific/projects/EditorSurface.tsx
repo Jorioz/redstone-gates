@@ -5,6 +5,7 @@ import { ProjectContext } from '@/app/projects/project/[id]/page';
 import EditorGateInstance from './EditorGateInstance';
 import { createGate } from '@/lib/GateFactory';
 import { GateType } from '@/lib/Gates';
+import { LogicGate } from '@/lib/LogicGate';
 import { Graph } from '@/lib/Graph';
 
 export default function EditorSurface() {
@@ -14,7 +15,7 @@ export default function EditorSurface() {
     const [isFocused, setIsFocused] = useState(false);
     const [prevClickedItem, setPrevClickedItem] = useState<string | null>(null);
     const [gatePositions, setGatePositions] = useState<
-        Map<number, { x: number; y: number; gateType: GateType }>
+        Map<number, { x: number; y: number; gate: LogicGate }>
     >(new Map());
     const [cursorType, setCursorType] = useState('cursor-default');
     const [clickOrigin, setClickOrigin] = useState<{
@@ -242,7 +243,7 @@ export default function EditorSurface() {
                             prev.set(newGate.id, {
                                 x: mouseX,
                                 y: mouseY,
-                                gateType: prevClickedItem as GateType,
+                                gate: newGate,
                             }),
                         ),
                 );
@@ -288,7 +289,7 @@ export default function EditorSurface() {
                                 key={id}
                                 x={position.x}
                                 y={position.y}
-                                gateType={position.gateType}
+                                gate={position.gate}
                             />
                         ),
                     )}

@@ -1,5 +1,6 @@
 import React from 'react';
 import { GateType } from '@/lib/Gates';
+import { LogicGate } from '@/lib/LogicGate';
 import {
     GiLogicGateAnd,
     GiLogicGateOr,
@@ -15,17 +16,17 @@ import GateOutputPin from './GateOutputPin';
 interface EditorGateInstanceProps {
     x: number;
     y: number;
-    gateType: GateType;
+    gate: LogicGate;
 }
 
 export default function EditorGateInstance({
     x = 0,
     y = 0,
-    gateType,
+    gate,
 }: EditorGateInstanceProps) {
     const ICON_SIZE = 48;
     const renderIcon = () => {
-        switch (gateType) {
+        switch (gate.getType()) {
             case GateType.AND:
                 return <GiLogicGateAnd size={ICON_SIZE} />;
             case GateType.OR:
@@ -45,7 +46,7 @@ export default function EditorGateInstance({
         }
     };
 
-    if (gateType === GateType.NOT) {
+    if (gate.getType() === GateType.NOT) {
         return (
             <div
                 className='absolute z-10 h-fit w-fit items-center justify-center'

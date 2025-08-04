@@ -24,6 +24,10 @@ export class AndGate extends LogicGate {
         }
         this.output = new Input(this.inputA.value && this.inputB.value);
     }
+
+    getType(): GateType {
+        return GateType.AND;
+    }
 }
 
 export class OrGate extends LogicGate {
@@ -38,6 +42,9 @@ export class OrGate extends LogicGate {
             throw new Error(`{${this.id} : OR} missing inputB`);
         }
         this.output = new Input(this.inputA.value || this.inputB.value);
+    }
+    getType(): GateType {
+        return GateType.OR;
     }
 }
 
@@ -54,6 +61,9 @@ export class NotGate extends LogicGate {
         }
         this.output = new Input(!this.inputA.value);
     }
+    getType(): GateType {
+        return GateType.NOT;
+    }
 }
 
 export class NandGate extends LogicGate {
@@ -68,6 +78,9 @@ export class NandGate extends LogicGate {
             throw new Error(`{${this.id} : nAND} missing inputB`);
         }
         this.output = new Input(!(this.inputA.value && this.inputB.value));
+    }
+    getType(): GateType {
+        return GateType.NAND;
     }
 }
 
@@ -84,6 +97,9 @@ export class NorGate extends LogicGate {
         }
         this.output = new Input(!(this.inputA.value || this.inputB.value));
     }
+    getType(): GateType {
+        return GateType.NOR;
+    }
 }
 
 export class XorGate extends LogicGate {
@@ -99,6 +115,9 @@ export class XorGate extends LogicGate {
         }
         this.output = new Input(this.inputA.value !== this.inputB.value);
     }
+    getType(): GateType {
+        return GateType.XOR;
+    }
 }
 
 export class XnorGate extends LogicGate {
@@ -113,5 +132,8 @@ export class XnorGate extends LogicGate {
             throw new Error(`{${this.id} : xnOR} missing inputB`);
         }
         this.output = new Input(!(this.inputA.value !== this.inputB.value));
+    }
+    getType(): GateType {
+        return GateType.XNOR;
     }
 }

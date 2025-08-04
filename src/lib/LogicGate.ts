@@ -1,4 +1,5 @@
 import { Input } from '@/lib/Input';
+import { GateType } from './Gates';
 
 interface GateInterface {
     id: number;
@@ -6,6 +7,7 @@ interface GateInterface {
     inputB: Input | null;
     output: Input | null;
     compute(): void;
+    getType(): GateType;
 }
 
 export abstract class LogicGate implements GateInterface {
@@ -45,4 +47,5 @@ export abstract class LogicGate implements GateInterface {
     }
 
     abstract compute(): void;
+    abstract getType(): GateType;
 }

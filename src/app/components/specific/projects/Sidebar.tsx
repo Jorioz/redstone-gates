@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import Item from '@/app/components/specific/projects/Item';
+import SidebarGateOption from '@/app/components/specific/projects/SidebarGateOption';
 import { GateType } from '@/lib/Gates';
 import { GoTriangleLeft } from 'react-icons/go';
 
@@ -14,7 +14,7 @@ export default function Sidebar() {
             }`}
         >
             {items.map((title, index) => (
-                <Item key={index} title={title} />
+                <SidebarGateOption key={index} title={title} />
             ))}
             <button
                 className='group absolute top-1/2 left-full z-20 -translate-y-1/2 rounded-r-md bg-zinc-800 px-1 py-10 hover:cursor-pointer'

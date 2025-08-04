@@ -1,5 +1,4 @@
-import React, { useState, useContext } from 'react';
-import { ProjectContext } from '@/app/projects/project/[id]/page';
+import React from 'react';
 import { GateType } from '@/lib/Gates';
 import {
     GiLogicGateAnd,
@@ -11,14 +10,20 @@ import {
     GiLogicGateNxor,
 } from 'react-icons/gi';
 
-export default function DraggableGate() {
-    const projectContext = useContext(ProjectContext);
-    const { isMouseClicked, mouseX, mouseY, clickedItem, scale } =
-        projectContext;
-    const ICON_SIZE = 48 * scale;
+interface EditorGateInstanceProps {
+    x: number;
+    y: number;
+    gateType: GateType;
+}
 
+export default function EditorGateInstance({
+    x = 0,
+    y = 0,
+    gateType,
+}: EditorGateInstanceProps) {
+    const ICON_SIZE = 48;
     const renderIcon = () => {
-        switch (clickedItem) {
+        switch (gateType) {
             case GateType.AND:
                 return <GiLogicGateAnd size={ICON_SIZE} />;
             case GateType.OR:
@@ -40,12 +45,14 @@ export default function DraggableGate() {
 
     return (
         <div
-            className={`absolute h-fit w-fit opacity-50 ${isMouseClicked ? 'visible' : 'hidden'}`}
+            className='absolute z-10 h-fit w-fit items-center justify-center'
             style={{
-                transform: `translate(${mouseX - ICON_SIZE / 2}px, ${mouseY - ICON_SIZE / 2}px)`,
+                left: `${x}px`,
+                top: `${y}px`,
+                transform: 'translate(-50%, -50%)',
             }}
         >
-            {renderIcon() || 'unknownDragGate'}
+            {renderIcon() || 'unk.'}
         </div>
     );
 }

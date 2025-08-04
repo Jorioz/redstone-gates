@@ -3,7 +3,7 @@
 import React, { useState, createContext, useRef, useEffect } from 'react';
 import Sidebar from '@/app/components/specific/projects/Sidebar';
 import EditorSurface from '@/app/components/specific/projects/EditorSurface';
-import DraggableGate from '@/app/components/specific/projects/DraggableGate';
+import GateDragPreview from '@/app/components/specific/projects/GateDragPreview';
 import ProjectNotFound from '@/app/components/specific/projects/ProjectNotFound';
 
 import { useMousePos } from '@/app/hooks/useMousePos';
@@ -135,7 +135,7 @@ export default function Editor() {
             >
                 <Sidebar />
                 <EditorSurface />
-                <DraggableGate />
+                <GateDragPreview />
             </ProjectContext.Provider>
         </div>
     );

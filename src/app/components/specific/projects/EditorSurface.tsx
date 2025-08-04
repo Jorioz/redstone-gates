@@ -2,7 +2,7 @@
 import React, { useState, useContext, useEffect, useRef } from 'react';
 import { useMousePos } from '@/app/hooks/useMousePos';
 import { ProjectContext } from '@/app/projects/project/[id]/page';
-import GateItem from './GateItem';
+import EditorGateInstance from './EditorGateInstance';
 import { createGate } from '@/lib/GateFactory';
 import { GateType } from '@/lib/Gates';
 import { Graph } from '@/lib/Graph';
@@ -284,7 +284,7 @@ export default function EditorSurface() {
                 <div>
                     {Array.from(gatePositions.entries()).map(
                         ([id, position]) => (
-                            <GateItem
+                            <EditorGateInstance
                                 key={id}
                                 x={position.x}
                                 y={position.y}

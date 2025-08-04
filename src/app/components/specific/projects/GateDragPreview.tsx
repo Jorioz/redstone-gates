@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState, useContext } from 'react';
+import { ProjectContext } from '@/app/projects/project/[id]/page';
 import { GateType } from '@/lib/Gates';
 import {
     GiLogicGateAnd,
@@ -10,16 +11,14 @@ import {
     GiLogicGateNxor,
 } from 'react-icons/gi';
 
-interface GateItemProps {
-    x: number;
-    y: number;
-    gateType: GateType;
-}
+export default function GateDragPreview() {
+    const projectContext = useContext(ProjectContext);
+    const { isMouseClicked, mouseX, mouseY, clickedItem, scale } =
+        projectContext;
+    const ICON_SIZE = 48 * scale;
 
-export default function GateItem({ x = 0, y = 0, gateType }: GateItemProps) {
-    const ICON_SIZE = 48;
     const renderIcon = () => {
-        switch (gateType) {
+        switch (clickedItem) {
             case GateType.AND:
                 return <GiLogicGateAnd size={ICON_SIZE} />;
             case GateType.OR:
@@ -41,14 +40,12 @@ export default function GateItem({ x = 0, y = 0, gateType }: GateItemProps) {
 
     return (
         <div
-            className='absolute z-10 h-fit w-fit items-center justify-center'
+            className={`absolute h-fit w-fit opacity-50 ${isMouseClicked ? 'visible' : 'hidden'}`}
             style={{
-                left: `${x}px`,
-                top: `${y}px`,
-                transform: 'translate(-50%, -50%)',
+                transform: `translate(${mouseX - ICON_SIZE / 2}px, ${mouseY - ICON_SIZE / 2}px)`,
             }}
         >
-            {renderIcon() || 'unk.'}
+            {renderIcon() || 'unknownDragPreview'}
         </div>
     );
 }

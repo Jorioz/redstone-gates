@@ -11,12 +11,13 @@ import {
     GiLogicGateXor,
     GiLogicGateNxor,
 } from 'react-icons/gi';
-interface ItemProps {
+
+interface SidebarGateOptionProps {
     title: GateType;
 }
 const ICON_SIZE = 48;
 
-export default function Item({ title }: ItemProps) {
+export default function SidebarGateOption({ title }: SidebarGateOptionProps) {
     const itemRef = useRef<HTMLDivElement>(null);
     const projectContext = useContext(ProjectContext);
     const { isMouseClicked, setIsMouseClicked, setClickedItem } =

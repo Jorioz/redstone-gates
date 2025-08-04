@@ -9,6 +9,8 @@ import {
     GiLogicGateXor,
     GiLogicGateNxor,
 } from 'react-icons/gi';
+import GateInputPin from './GateInputPin';
+import GateOutputPin from './GateOutputPin';
 
 interface EditorGateInstanceProps {
     x: number;
@@ -43,16 +45,36 @@ export default function EditorGateInstance({
         }
     };
 
-    return (
-        <div
-            className='absolute z-10 h-fit w-fit items-center justify-center'
-            style={{
-                left: `${x}px`,
-                top: `${y}px`,
-                transform: 'translate(-50%, -50%)',
-            }}
-        >
-            {renderIcon() || 'unk.'}
-        </div>
-    );
+    if (gateType === GateType.NOT) {
+        return (
+            <div
+                className='absolute z-10 h-fit w-fit items-center justify-center'
+                style={{
+                    left: `${x}px`,
+                    top: `${y}px`,
+                    transform: 'translate(-50%, -50%)',
+                }}
+            >
+                {renderIcon() || 'unk.'}
+                <GateInputPin className='top-1/2' />
+                <GateOutputPin className='top-1/2 left-full' />
+            </div>
+        );
+    } else {
+        return (
+            <div
+                className='absolute z-10 h-fit w-fit items-center justify-center'
+                style={{
+                    left: `${x}px`,
+                    top: `${y}px`,
+                    transform: 'translate(-50%, -50%)',
+                }}
+            >
+                {renderIcon() || 'unk.'}
+                <GateInputPin className='top-1/3' />
+                <GateInputPin className='top-2/3' />
+                <GateOutputPin className='top-1/2 left-full' />
+            </div>
+        );
+    }
 }

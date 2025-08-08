@@ -7,6 +7,7 @@ import { createGate } from '@/lib/GateFactory';
 import { GateType } from '@/lib/Gates';
 import { LogicGate } from '@/lib/LogicGate';
 import { Graph } from '@/lib/Graph';
+import Wire from './Wire';
 
 export default function EditorSurface() {
     const editorRef = useRef<HTMLDivElement>(null);
@@ -293,6 +294,7 @@ export default function EditorSurface() {
                             />
                         ),
                     )}
+                    <Wire editorRef={editorRef} scale={scale} x1={0} y1={0} />
                 </div>
             </div>
         </div>
